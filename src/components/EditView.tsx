@@ -19,6 +19,7 @@ import {
   Undo2,
   Database,
   RefreshCw,
+  Upload,
 } from 'lucide-react';
 import {
   getSqliteDbStats,
@@ -33,6 +34,7 @@ interface EditViewProps {
   onDeleteSession: (sessionId: string) => Promise<void>;
   onAddSession: (session: Session) => Promise<void>;
   onResetFromCsv: () => Promise<void>;
+  onImportScheduleCsv: (csvContent: string) => Promise<void>;
   onUpdateSemesterStartDate: (newDate: string) => Promise<void>;
 }
 
@@ -43,6 +45,7 @@ export function EditView({
   onDeleteSession,
   onAddSession,
   onResetFromCsv,
+  onImportScheduleCsv,
   onUpdateSemesterStartDate,
 }: EditViewProps) {
   const [selectedWeekNum, setSelectedWeekNum] = useState<number>(7);
@@ -58,6 +61,8 @@ export function EditView({
   const [sqliteStats, setSqliteStats] = useState(() => getSqliteDbStats());
   const [isResettingSqlite, setIsResettingSqlite] = useState(false);
   const [sqliteActionFeedback, setSqliteActionFeedback] = useState<string | null>(null);
+  const [isImportingCsv, setIsImportingCsv] = useState(false);
+  const [csvImportError, setCsvImportError] = useState<string | null>(null);
 
   useEffect(() => {
     const update = () => {
@@ -95,6 +100,26 @@ export function EditView({
       console.error(e);
     } finally {
       setIsResettingSqlite(false);
+    }
+  };
+
+  const handleCsvFile = async (event: React.ChangeEvent<HTMLInputElement>) => {
+    const file = event.target.files?.[0];
+    event.target.value = '';
+    if (!file) return;
+    setCsvImportError(null);
+    setSqliteActionFeedback(null);
+    try {
+      setIsImportingCsv(true);
+      const content = await file.text();
+      await onImportScheduleCsv(content);
+      setSqliteStats(getSqliteDbStats());
+      setSqliteActionFeedback(`${getSqliteDbStats().sessionsCount} séances importées. La base a été réinitialisée.`);
+      setTimeout(() => setSqliteActionFeedback(null), 5000);
+    } catch (error) {
+      setCsvImportError((error as Error).message || 'Impossible de charger ce fichier CSV.');
+    } finally {
+      setIsImportingCsv(false);
     }
   };
 
@@ -319,6 +344,11 @@ export function EditView({
 
             {/* SQLite Actions */}
             <div className="flex items-center gap-2">
+              <label className={`flex-1 flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-blue-50 hover:bg-blue-100 border border-blue-200 text-xs font-bold text-blue-800 dark:bg-blue-500/10 dark:hover:bg-blue-500/20 dark:border-blue-500/20 dark:text-blue-300 transition-all shadow-xs cursor-pointer ${isImportingCsv ? 'opacity-50 pointer-events-none' : ''}`}>
+                <Upload className={`w-3.5 h-3.5 ${isImportingCsv ? 'animate-bounce' : ''}`} />
+                <span>{isImportingCsv ? 'Import en cours…' : 'Importer un CSV'}</span>
+                <input type="file" accept=".csv,text/csv" className="sr-only" disabled={isImportingCsv} onChange={handleCsvFile} />
+              </label>
               <button
                 onClick={handleDownloadSqlite}
                 className="flex-1 flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-xs font-bold text-emerald-800 dark:bg-emerald-500/10 dark:hover:bg-emerald-500/20 dark:border-emerald-500/20 dark:text-emerald-300 transition-all shadow-xs"
@@ -338,6 +368,9 @@ export function EditView({
                 <span>Re-sync agenda_db.json</span>
               </button>
             </div>
+            <p className="text-[10px] text-slate-500 dark:text-zinc-400">
+              Le CSV importé remplace toutes les séances et supprime les tâches liées à l’ancien emploi du temps.
+            </p>
 
             {/* Android APK Download Card */}
             <div className="pt-2 border-t border-slate-100 dark:border-zinc-800/80">
@@ -357,6 +390,9 @@ export function EditView({
                 <CheckCircle2 className="w-3.5 h-3.5" />
                 <span>{sqliteActionFeedback}</span>
               </div>
+            )}
+            {csvImportError && (
+              <div role="alert" className="text-[11px] font-semibold text-rose-600 dark:text-rose-400">{csvImportError}</div>
             )}
           </div>
         </div>

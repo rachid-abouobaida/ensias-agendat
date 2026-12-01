@@ -3,7 +3,6 @@ import path from 'path';
 import crypto from 'crypto';
 import {
   AppSettings,
-  ModeType,
   ModuleSummary,
   PriorityType,
   Session,
@@ -11,15 +10,15 @@ import {
 } from '@/types';
 import {
   DEFAULT_SEMESTER_START,
-  DAY_OFFSETS,
   MODULE_METADATA,
   DEFAULT_MODULE_COLOR,
 } from './constants';
 import { parseHoraire } from './dates';
+import { parseScheduleCsv } from './scheduleCsv';
 
 const DATA_DIR = path.join(process.cwd(), 'data');
 const DB_FILE = path.join(DATA_DIR, 'agenda_db.json');
-const CSV_FILE = path.join(DATA_DIR, 'emploi_du_temps_SDSI_S1_S14.csv');
+const CSV_FILE = path.join(DATA_DIR, 'emploi_du_temps_SDSI_S1_S14_v3.csv');
 
 interface DatabaseSchema {
   sessions: Session[];
@@ -30,102 +29,13 @@ interface DatabaseSchema {
 }
 
 /**
- * Clean string and strip BOM
- */
-function cleanString(str: string): string {
-  return str.replace(/^\uFEFF/, '').trim();
-}
-
-/**
  * Compute SHA-256 hash of content for change detection
  */
 function computeHash(content: string): string {
   return crypto.createHash('sha256').update(content, 'utf8').digest('hex');
 }
 
-/**
- * Extract module code and clean title
- */
-function parseModuleInfo(rawModule: string): {
-  moduleCode: string;
-  moduleTitle: string;
-  groupNote?: string;
-} {
-  const matchCode = rawModule.match(/(M11\d)/i);
-  const moduleCode = matchCode ? matchCode[1].toUpperCase() : 'M111';
-
-  // Extract group notes if present: e.g. "(GLI&IA et SDSI)" or "(SDSI)"
-  let groupNote: string | undefined;
-  const matchGroup = rawModule.match(/\((.*?)\)/);
-  if (matchGroup) {
-    groupNote = matchGroup[1].trim();
-  }
-
-  // Clean title directly from CSV string
-  const strippedTitle = rawModule.replace(/^M11\d\s*/i, '').replace(/\(.*?\)/, '').trim();
-  const moduleTitle = strippedTitle || MODULE_METADATA[moduleCode]?.title || rawModule;
-
-  return { moduleCode, moduleTitle, groupNote };
-}
-
-/**
- * Parse CSV file into Session objects
- */
-export function parseScheduleCsv(csvContent: string): Session[] {
-  const cleanContent = cleanString(csvContent);
-  const lines = cleanContent.split(/\r?\n/).filter((l) => l.trim().length > 0);
-
-  if (lines.length <= 1) return [];
-
-  const sessions: Session[] = [];
-  const idCounters: Record<string, number> = {};
-
-  // Skip header line
-  for (let i = 1; i < lines.length; i++) {
-    const cols = lines[i].split(';').map((c) => c.trim());
-    if (cols.length < 7) continue;
-
-    const [semaineRaw, jour, horaire, moduleRaw, professeur, salle, modeRaw] = cols;
-    const weekNumMatch = semaineRaw.match(/\d+/);
-    const weekNum = weekNumMatch ? parseInt(weekNumMatch[0], 10) : 1;
-    const semaine = `S${weekNum}`;
-
-    const { moduleCode, moduleTitle, groupNote } = parseModuleInfo(moduleRaw);
-    const timeParsed = parseHoraire(horaire);
-
-    const mode: ModeType =
-      modeRaw === 'P' || modeRaw === 'D' ? (modeRaw as ModeType) : 'NEANT';
-
-    const dayIndex = DAY_OFFSETS[jour] ?? 0;
-
-    // Build unique ID
-    const baseId = `${semaine}-${jour.toLowerCase()}-${timeParsed.startTime.replace(':', '')}-${moduleCode.toLowerCase()}`;
-    idCounters[baseId] = (idCounters[baseId] || 0) + 1;
-    const id = `${baseId}-${idCounters[baseId]}`;
-
-    sessions.push({
-      id,
-      semaine,
-      weekNum,
-      jour,
-      dayIndex,
-      horaire,
-      startTime: timeParsed.startTime,
-      endTime: timeParsed.endTime,
-      moduleCode,
-      moduleTitle,
-      moduleRaw,
-      professeur,
-      salle,
-      mode,
-      groupNote,
-      isCancelled: false,
-      isCustom: false,
-    });
-  }
-
-  return sessions;
-}
+export { parseScheduleCsv } from './scheduleCsv';
 
 /**
  * Read raw CSV from disk

@@ -20,6 +20,7 @@ import {
   enqueueOfflineSync,
   processOfflineSyncQueue,
   getSqliteDbStats,
+  importScheduleCsv,
 } from '@/lib/sqliteClient';
 import defaultAgendaDb from '../../data/agenda_db.json';
 import { Header } from '@/components/Header';
@@ -335,6 +336,17 @@ export default function Home() {
     }
   };
 
+  const handleImportScheduleCsv = async (csvContent: string) => {
+    const importedSessions = await importScheduleCsv(csvContent);
+    const localTasks = getSqliteTasks();
+    const localSettings = getSqliteSettings();
+    setSessions(importedSessions);
+    setTasks(localTasks);
+    setSettings(localSettings);
+    setSummaries(computeModuleSummaries(importedSessions, localTasks, localSettings.semesterStartDate));
+    setSelectedSession(null);
+  };
+
   const handleUpdateSemesterStartDate = async (newDate: string) => {
     // 1. Immediately update in SQLite
     await updateSqliteSettings({ semesterStartDate: newDate });
@@ -423,6 +435,7 @@ export default function Home() {
                 onDeleteSession={handleDeleteSession}
                 onAddSession={handleAddSession}
                 onResetFromCsv={handleResetFromCsv}
+                onImportScheduleCsv={handleImportScheduleCsv}
                 onUpdateSemesterStartDate={handleUpdateSemesterStartDate}
               />
             )}

@@ -22,7 +22,8 @@ Progressive Web App (PWA) moderne, rapide et épurée pour la gestion de l'emplo
 - **Framework :** Next.js 16 (App Router, TypeScript)
 - **Styling :** Tailwind CSS + Lucide Icons
 - **PWA :** Manifest Web, Service Worker (`sw.js`) avec cache offline
-- **Persistance :** Base de données légère embarquée JSON/CSV (`./data/agenda_db.json`) initialisée automatiquement au démarrage (seeding) depuis `./data/emploi_du_temps_SDSI_S1_S14.csv`
+- **Persistance :** Base SQLite locale, initialisée depuis `data/emploi_du_temps_SDSI_S1_S14_v3.csv` et embarquée dans l'application Android.
+- **Import de planning :** Import d'un nouveau CSV depuis l'écran de gestion ; les séances et tâches de l'ancien planning sont remplacées dans la base locale.
 - **Conteneurisation :** Docker (multi-stage standalone) & Docker Compose
 
 ---

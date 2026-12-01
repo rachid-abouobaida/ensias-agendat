@@ -2,6 +2,7 @@
 
 import { AppSettings, Session, Task } from '@/types';
 import { DEFAULT_SEMESTER_START } from './constants';
+import { parseScheduleCsv } from './scheduleCsv';
 import defaultAgendaDb from '../../data/agenda_db.json';
 
 // We dynamically import sql.js on the client to avoid SSR issues
@@ -12,6 +13,23 @@ let SQL: SqlJsStatic | null = null;
 let db: SqlJsDatabase | null = null;
 let isInitializing = false;
 let initPromise: Promise<boolean> | null = null;
+
+type SqlJsInitializer = (config?: { locateFile?: (file: string) => string }) => Promise<SqlJsStatic>;
+
+async function loadSqlJs(): Promise<SqlJsStatic> {
+  const browserWindow = window as Window & { initSqlJs?: SqlJsInitializer };
+  if (!browserWindow.initSqlJs) {
+    await new Promise<void>((resolve, reject) => {
+      const script = document.createElement('script');
+      script.src = '/sql-wasm-inline.js';
+      script.onload = () => resolve();
+      script.onerror = () => reject(new Error('Impossible de charger le moteur SQLite local.'));
+      document.head.appendChild(script);
+    });
+  }
+  if (!browserWindow.initSqlJs) throw new Error('Le moteur SQLite local est indisponible.');
+  return browserWindow.initSqlJs();
+}
 
 const IDB_NAME = 'sdsi_agenda_pwa_db';
 const IDB_STORE = 'sqlite_store';
@@ -271,17 +289,7 @@ export async function initSqliteClient(): Promise<boolean> {
     try {
       // 1. Initialize sql.js WebAssembly (inline WASM to guarantee offline compatibility in Android WebView)
       if (!SQL) {
-        try {
-          // @ts-ignore
-          const initSqlJsInline = (await import('sql.js/dist/sql-wasm-inline.js')).default;
-          SQL = await initSqlJsInline();
-        } catch (e1) {
-          console.warn('Fallback standard sql.js:', e1);
-          const initSqlJs = (await import('sql.js')).default;
-          SQL = await initSqlJs({
-            locateFile: (file: string) => `/${file}`,
-          });
-        }
+        SQL = await loadSqlJs();
       }
 
       // 2. Check if a SQLite database is already persisted in IndexedDB
@@ -659,6 +667,30 @@ export async function resetSqliteFromAgendaJson(): Promise<boolean> {
   } catch (err) {
     console.error('Erreur re-chargement SQLite depuis agenda_db.json:', err);
     return false;
+  }
+}
+
+/** Replace the local agenda and its dependent data with an uploaded CSV. */
+export async function importScheduleCsv(csvContent: string): Promise<Session[]> {
+  const sessions = parseScheduleCsv(csvContent);
+  if (!db) await initSqliteClient();
+  if (!db) throw new Error('La base SQLite locale n’est pas disponible.');
+
+  const currentSettings = getSqliteSettings();
+  db.run('BEGIN TRANSACTION');
+  try {
+    db.run('DELETE FROM sessions; DELETE FROM tasks; DELETE FROM sync_queue;');
+    seedFromJsonObject(db, {
+      sessions,
+      tasks: [],
+      settings: currentSettings || { semesterStartDate: DEFAULT_SEMESTER_START, theme: 'dark' },
+    });
+    db.run('COMMIT');
+    await commitSqliteDb();
+    return sessions;
+  } catch (error) {
+    db.run('ROLLBACK');
+    throw error;
   }
 }
 

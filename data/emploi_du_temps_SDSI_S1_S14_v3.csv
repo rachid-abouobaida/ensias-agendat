@@ -1,0 +1,151 @@
+﻿Semaine;Jour;Horaire;Module;Professeur;Salle;Mode;Type_Seance
+S1;Mardi;18h00 à 19h30;M115 Ingénierie des Données et Systèmes Décisionnels;Pr. M. FAKHOURI AMR;A9;NEANT;Commun
+S1;Jeudi;18h00 à 19h30;M111 Statistique inférentielle & analyse et visualisation;Pr. SL. AOURAGH;A9;NEANT;Commun
+S1;Samedi;08h30 à 10h00;M113 Algorithmique avancée et structures de données;Pr. A. ETTALBI;Amphi 6;NEANT;Commun
+S1;Samedi;10h20 à 11h50;M113 Algorithmique avancée et structures de données;Pr. A. ETTALBI;Amphi 6;NEANT;Commun
+S2;Lundi;18h00 à 19h30;M116 : Academic & Professional English;Pr. R. Faizi;Amphi 6;NEANT;Commun
+S2;Lundi;19h50 à 21h20;M116 : Academic & Professional English;Pr. R. Faizi;Amphi 6;NEANT;Commun
+S2;Mercredi;18h00 à 19h30;M117 Compétences en culture et art marocains;Pr. I. AZZOUZI;Amphi 5;P;Commun
+S2;Mercredi;19h50 à 21h20;M117 Compétences en culture et art marocains;Pr. I. AZZOUZI;Amphi 5;P;Commun
+S2;Jeudi;18h00 à 19h30;M111 Statistique inférentielle & analyse et visualisation;Pr. SL. AOURAGH;A9;NEANT;Commun
+S2;Samedi;08h30 à 10h00;M113 Algorithmique avancée et structures de données;Pr. A. ETTALBI;Amphi 6;NEANT;Commun
+S2;Samedi;10h20 à 11h50;M113 Algorithmique avancée et structures de données;Pr. A. ETTALBI;Amphi 6;NEANT;Commun
+S2;Samedi;14h00 à 15h30;M112 Bases de traitement des données multimédias;Pr. S. EL FKIHI;A5;NEANT;SDSI seul
+S2;Samedi;15h50 à 17h20;M112 Bases de traitement des données multimédias;Pr. S. EL FKIHI;A5;NEANT;SDSI seul
+S3;Lundi;18h00 à 19h30;M116 : Academic & Professional English;Pr. R. Faizi;Amphi 6;NEANT;Commun
+S3;Lundi;19h50 à 21h20;M116 : Academic & Professional English;Pr. R. Faizi;Amphi 6;NEANT;Commun
+S3;Mardi;18h00 à 19h30;M115 Ingénierie des Données et Systèmes Décisionnels;Pr. M. FAKHOURI AMR;A9;NEANT;Commun
+S3;Mercredi;18h00 à 19h30;M117 Compétences en culture et art marocains;Pr. I. AZZOUZI;Amphi 5;D;Commun
+S3;Mercredi;19h50 à 21h20;M117 Compétences en culture et art marocains;Pr. I. AZZOUZI;Amphi 5;D;Commun
+S3;Jeudi;18h00 à 19h30;M111 Statistique inférentielle & analyse et visualisation;Pr. SL. AOURAGH;A9;NEANT;Commun
+S3;Samedi;08h30 à 10h00;M113 Algorithmique avancée et structures de données;Pr. A. ETTALBI;Amphi 6;NEANT;Commun
+S3;Samedi;10h20 à 11h50;M113 Algorithmique avancée et structures de données;Pr. A. ETTALBI;Amphi 6;NEANT;Commun
+S3;Samedi;14h00 à 15h30;M112 Bases de traitement des données multimédias;Pr. S. EL FKIHI;A5;NEANT;SDSI seul
+S3;Samedi;15h50 à 17h20;M112 Bases de traitement des données multimédias;Pr. S. EL FKIHI;A5;NEANT;SDSI seul
+S4;Lundi;18h00 à 19h30;M116 : Academic & Professional English;Pr. R. Faizi;Amphi 6;NEANT;Commun
+S4;Lundi;19h50 à 21h20;M116 : Academic & Professional English;Pr. R. Faizi;Amphi 6;NEANT;Commun
+S4;Mardi;18h00 à 19h30;M115 Ingénierie des Données et Systèmes Décisionnels;Pr. M. FAKHOURI AMR;A9;NEANT;Commun
+S4;Mardi;19h50 à 21h20;M115 Ingénierie des Données et Systèmes Décisionnels;Pr. M. FAKHOURI AMR;LC3;NEANT;SDSI seul
+S4;Mercredi;18h00 à 19h30;M117 Compétences en culture et art marocains;Pr. I. AZZOUZI;Amphi 5;P;Commun
+S4;Mercredi;19h50 à 21h20;M117 Compétences en culture et art marocains;Pr. I. AZZOUZI;Amphi 5;P;Commun
+S4;Jeudi;18h00 à 19h30;M111 Statistique inférentielle & analyse et visualisation;Pr. SL. AOURAGH;A9;NEANT;Commun
+S4;Samedi;08h30 à 10h00;M113 Algorithmique avancée et structures de données;Pr. A. ETTALBI;Amphi 6;NEANT;Commun
+S4;Samedi;10h20 à 11h50;M113 Algorithmique avancée et structures de données;Pr. A. ETTALBI;Amphi 6;NEANT;Commun
+S4;Samedi;14h00 à 15h30;M114 TECHNIQUES DE L'INTELLIGENCE ARTIFICIELLE;Pr. Y. BOUTYOUR;Amphi 6;NEANT;Commun
+S5;Lundi;18h00 à 19h30;M116 : Academic & Professional English;Pr. R. Faizi;Amphi 6;NEANT;Commun
+S5;Lundi;19h50 à 21h20;M116 : Academic & Professional English;Pr. R. Faizi;Amphi 6;NEANT;Commun
+S5;Mardi;18h00 à 19h30;M115 Ingénierie des Données et Systèmes Décisionnels;Pr. M. FAKHOURI AMR;A9;NEANT;Commun
+S5;Mardi;19h50 à 21h20;M115 Ingénierie des Données et Systèmes Décisionnels;Pr. M. FAKHOURI AMR;LC3;NEANT;SDSI seul
+S5;Mercredi;18h00 à 19h30;M117 Compétences en culture et art marocains;Pr. I. AZZOUZI;Amphi 5;D;Commun
+S5;Mercredi;19h50 à 21h20;M117 Compétences en culture et art marocains;Pr. I. AZZOUZI;Amphi 5;D;Commun
+S5;Jeudi;18h00 à 19h30;M111 Statistique inférentielle & analyse et visualisation;Pr. SL. AOURAGH;A9;NEANT;Commun
+S5;Samedi;08h30 à 10h00;M113 Algorithmique avancée et structures de données;Pr. A. ETTALBI;Amphi 6;NEANT;Commun
+S5;Samedi;10h20 à 11h50;M113 Algorithmique avancée et structures de données;Pr. A. ETTALBI;Amphi 6;NEANT;Commun
+S5;Samedi;14h00 à 15h30;M114 TECHNIQUES DE L'INTELLIGENCE ARTIFICIELLE;Pr. Y. BOUTYOUR;Amphi 6;NEANT;Commun
+S5;Samedi;15h50 à 17h20;M114 TECHNIQUES DE L'INTELLIGENCE ARTIFICIELLE;Pr. Y. BOUTYOUR;Amphi 6;NEANT;Commun
+S6;Lundi;19h50 à 21h20;M113 Algorithmique avancée et structures de données;Pr. M. FAKHOURI AMR;Amphi 6;NEANT;Commun
+S6;Mardi;18h00 à 19h30;M115 Ingénierie des Données et Systèmes Décisionnels;Pr. M. FAKHOURI AMR;A9;NEANT;Commun
+S6;Mardi;19h50 à 21h20;M115 Ingénierie des Données et Systèmes Décisionnels;Pr. M. FAKHOURI AMR;LC3;NEANT;SDSI seul
+S6;Mercredi;18h00 à 19h30;M117 Compétences en culture et art marocains;Pr. I. AZZOUZI;Amphi 5;P;Commun
+S6;Mercredi;19h50 à 21h20;M117 Compétences en culture et art marocains;Pr. I. AZZOUZI;Amphi 5;P;Commun
+S6;Jeudi;18h00 à 19h30;M111 Statistique inférentielle & analyse et visualisation;Pr. SL. AOURAGH;A9;NEANT;Commun
+S6;Samedi;10h20 à 11h50;M113 Algorithmique avancée et structures de données;Pr. A. ETTALBI;Amphi 6;NEANT;Commun
+S6;Samedi;14h00 à 15h30;M114 TECHNIQUES DE L'INTELLIGENCE ARTIFICIELLE;Pr. Y. BOUTYOUR;Amphi 6;NEANT;Commun
+S6;Samedi;15h50 à 17h20;M114 TECHNIQUES DE L'INTELLIGENCE ARTIFICIELLE;Pr. Y. BOUTYOUR;Amphi 6;NEANT;Commun
+S7;Lundi;18h00 à 19h30;M113 Algorithmique avancée et structures de données;Pr. M. FAKHOURI AMR;Amphi 6;NEANT;Commun
+S7;Lundi;18h00 à 19h30;M113 Algorithmique avancée et structures de données;Pr. M. FAKHOURI AMR;LC3;NEANT;SDSI seul
+S7;Mardi;18h00 à 19h30;M115 Ingénierie des Données et Systèmes Décisionnels;Pr. M. FAKHOURI AMR;A9;NEANT;Commun
+S7;Mardi;19h50 à 21h20;M115 Ingénierie des Données et Systèmes Décisionnels;Pr. M. FAKHOURI AMR;LC3;NEANT;SDSI seul
+S7;Mercredi;18h00 à 19h30;M117 Compétences en culture et art marocains;Pr. I. AZZOUZI;Amphi 5;D;Commun
+S7;Mercredi;19h50 à 21h20;M117 Compétences en culture et art marocains;Pr. I. AZZOUZI;Amphi 5;D;Commun
+S7;Jeudi;18h00 à 19h30;M111 Statistique inférentielle & analyse et visualisation;Pr. SL. AOURAGH;A9;NEANT;Commun
+S7;Jeudi;19h50 à 21h20;M111 Statistique inférentielle & analyse et visualisation;Pr. SL. AOURAGH;A9;NEANT;Commun
+S7;Samedi;08h30 à 10h00;M115 Ingénierie des Données et Systèmes Décisionnels;Pr. M. FAKHOURI AMR;A5;NEANT;SDSI seul
+S7;Samedi;10h20 à 11h50;M115 Ingénierie des Données et Systèmes Décisionnels;Pr. M. FAKHOURI AMR;A5;NEANT;SDSI seul
+S7;Samedi;14h00 à 15h30;M114 TECHNIQUES DE L'INTELLIGENCE ARTIFICIELLE;Pr. Y. BOUTYOUR;Amphi 6;NEANT;Commun
+S7;Samedi;15h50 à 17h20;M114 TECHNIQUES DE L'INTELLIGENCE ARTIFICIELLE;Pr. Y. BOUTYOUR;Amphi 6;NEANT;Commun
+S8;Lundi;18h00 à 19h30;M113 Algorithmique avancée et structures de données;Pr. M. FAKHOURI AMR;Amphi 6;NEANT;Commun
+S8;Lundi;18h00 à 19h30;M113 Algorithmique avancée et structures de données;Pr. M. FAKHOURI AMR;LC3;NEANT;SDSI seul
+S8;Lundi;19h50 à 21h20;M113 Algorithmique avancée et structures de données;Pr. M. FAKHOURI AMR;LC3;NEANT;SDSI seul
+S8;Mardi;18h00 à 19h30;M115 Ingénierie des Données et Systèmes Décisionnels;Pr. M. FAKHOURI AMR;A9;NEANT;SDSI seul
+S8;Mardi;19h50 à 21h20;M115 Ingénierie des Données et Systèmes Décisionnels;Pr. M. FAKHOURI AMR;LC3;NEANT;SDSI seul
+S8;Mercredi;18h00 à 19h30;M117 Compétences en culture et art marocains;Pr. I. AZZOUZI;Amphi 5;P;Commun
+S8;Mercredi;19h50 à 21h20;M117 Compétences en culture et art marocains;Pr. I. AZZOUZI;Amphi 5;P;Commun
+S8;Jeudi;18h00 à 19h30;M111 Statistique inférentielle & analyse et visualisation;Pr. SL. AOURAGH;A9;NEANT;Commun
+S8;Jeudi;19h50 à 21h20;M111 Statistique inférentielle & analyse et visualisation;Pr. SL. AOURAGH;A9;NEANT;Commun
+S8;Samedi;08h30 à 10h00;M115 Ingénierie des Données et Systèmes Décisionnels;Pr. M. FAKHOURI AMR;A5;NEANT;SDSI seul
+S8;Samedi;10h20 à 11h50;M115 Ingénierie des Données et Systèmes Décisionnels;Pr. M. FAKHOURI AMR;A5;NEANT;SDSI seul
+S8;Samedi;14h00 à 15h30;M114 TECHNIQUES DE L'INTELLIGENCE ARTIFICIELLE;Pr. Y. BOUTYOUR;Amphi 6;NEANT;Commun
+S8;Samedi;15h50 à 17h20;M114 TECHNIQUES DE L'INTELLIGENCE ARTIFICIELLE;Pr. Y. BOUTYOUR;Amphi 6;NEANT;Commun
+S9;Lundi;18h00 à 19h30;M113 Algorithmique avancée et structures de données;Pr. M. FAKHOURI AMR;LC3;NEANT;SDSI seul
+S9;Lundi;19h50 à 21h20;M113 Algorithmique avancée et structures de données;Pr. M. FAKHOURI AMR;LC3;NEANT;SDSI seul
+S9;Mardi;18h00 à 19h30;M115 Ingénierie des Données et Systèmes Décisionnels;Pr. M. FAKHOURI AMR;A9;NEANT;SDSI seul
+S9;Mardi;19h50 à 21h20;M115 Ingénierie des Données et Systèmes Décisionnels;Pr. M. FAKHOURI AMR;LC3;NEANT;SDSI seul
+S9;Mercredi;18h00 à 19h30;M117 Compétences en culture et art marocains;Pr. I. AZZOUZI;Amphi 5;D;Commun
+S9;Mercredi;19h50 à 21h20;M117 Compétences en culture et art marocains;Pr. I. AZZOUZI;Amphi 5;D;Commun
+S9;Jeudi;18h00 à 19h30;M111 Statistique inférentielle & analyse et visualisation;Pr. SL. AOURAGH;A9;NEANT;Commun
+S9;Jeudi;19h50 à 21h20;M111 Statistique inférentielle & analyse et visualisation;Pr. SL. AOURAGH;A9;NEANT;Commun
+S9;Samedi;08h30 à 10h00;M112 Bases de traitement des données multimédias;Pr. S. EL FKIHI;A5;NEANT;SDSI seul
+S9;Samedi;10h20 à 11h50;M112 Bases de traitement des données multimédias;Pr. S. EL FKIHI;A5;NEANT;SDSI seul
+S9;Samedi;14h00 à 15h30;M114 TECHNIQUES DE L'INTELLIGENCE ARTIFICIELLE;Pr. Y. BOUTYOUR;Amphi 6;NEANT;Commun
+S9;Samedi;15h50 à 17h20;M114 TECHNIQUES DE L'INTELLIGENCE ARTIFICIELLE;Pr. Y. BOUTYOUR;Amphi 6;NEANT;Commun
+S10;Lundi;18h00 à 19h30;M113 Algorithmique avancée et structures de données;Pr. M. FAKHOURI AMR;Amphi 6;NEANT;Commun
+S10;Lundi;18h00 à 19h30;M113 Algorithmique avancée et structures de données;Pr. M. FAKHOURI AMR;LC3;NEANT;SDSI seul
+S10;Lundi;19h50 à 21h20;M113 Algorithmique avancée et structures de données;Pr. M. FAKHOURI AMR;LC3;NEANT;SDSI seul
+S10;Mardi;18h00 à 19h30;M113 Algorithmique avancée et structures de données;Pr. M. FAKHOURI AMR;A9;NEANT;Commun
+S10;Mardi;19h50 à 21h20;M115 Ingénierie des Données et Systèmes Décisionnels;Pr. M. FAKHOURI AMR;LC3;NEANT;SDSI seul
+S10;Mardi;19h50 à 21h20;M113 Algorithmique avancée et structures de données;Pr. M. FAKHOURI AMR;A9;NEANT;Commun
+S10;Mercredi;18h00 à 19h30;M117 Compétences en culture et art marocains;Pr. I. AZZOUZI;Amphi 5;P;Commun
+S10;Mercredi;19h50 à 21h20;M117 Compétences en culture et art marocains;Pr. I. AZZOUZI;Amphi 5;P;Commun
+S10;Jeudi;18h00 à 19h30;M111 Statistique inférentielle & analyse et visualisation;Pr. SL. AOURAGH;A9;NEANT;Commun
+S10;Jeudi;19h50 à 21h20;M111 Statistique inférentielle & analyse et visualisation;Pr. SL. AOURAGH;A9;NEANT;Commun
+S10;Samedi;08h30 à 10h00;M112 Bases de traitement des données multimédias;Pr. S. EL FKIHI;A5;NEANT;SDSI seul
+S10;Samedi;10h20 à 11h50;M112 Bases de traitement des données multimédias;Pr. S. EL FKIHI;A5;NEANT;SDSI seul
+S10;Samedi;14h00 à 15h30;M114 TECHNIQUES DE L'INTELLIGENCE ARTIFICIELLE;Pr. Y. BOUTYOUR;Amphi 6;NEANT;Commun
+S10;Samedi;15h50 à 17h20;M114 TECHNIQUES DE L'INTELLIGENCE ARTIFICIELLE;Pr. Y. BOUTYOUR;Amphi 6;NEANT;Commun
+S11;Lundi;19h50 à 21h20;M113 Algorithmique avancée et structures de données;Pr. M. FAKHOURI AMR;LC3;NEANT;SDSI seul
+S11;Mardi;18h00 à 19h30;M113 Algorithmique avancée et structures de données;Pr. M. FAKHOURI AMR;A9;NEANT;SDSI seul
+S11;Mardi;19h50 à 21h20;M113 Algorithmique avancée et structures de données;Pr. M. FAKHOURI AMR;LC3;NEANT;SDSI seul
+S11;Mercredi;18h00 à 19h30;M116 : Academic & Professional English;Pr. R. Faizi;Amphi 5;NEANT;Commun
+S11;Mercredi;19h50 à 21h20;M116 : Academic & Professional English;Pr. R. Faizi;Amphi 5;NEANT;Commun
+S11;Jeudi;18h00 à 19h30;M111 Statistique inférentielle & analyse et visualisation;Pr. SL. AOURAGH;A9;NEANT;Commun
+S11;Jeudi;19h50 à 21h20;M111 Statistique inférentielle & analyse et visualisation;Pr. SL. AOURAGH;A9;NEANT;Commun
+S11;Vendredi;18h00 à 19h30;M112 Bases de traitement des données multimédias;Pr. S. EL FKIHI;LC3;NEANT;SDSI seul
+S11;Vendredi;19h50 à 21h20;M112 Bases de traitement des données multimédias;Pr. S. EL FKIHI;LC3;NEANT;SDSI seul
+S11;Samedi;08h30 à 10h00;M112 Bases de traitement des données multimédias;Pr. S. EL FKIHI;A5;NEANT;SDSI seul
+S11;Samedi;10h20 à 11h50;M112 Bases de traitement des données multimédias;Pr. S. EL FKIHI;A5;NEANT;SDSI seul
+S11;Samedi;14h00 à 15h30;M114 TECHNIQUES DE L'INTELLIGENCE ARTIFICIELLE;Pr. Y. BOUTYOUR;Amphi 6;NEANT;Commun
+S11;Samedi;15h50 à 17h20;M114 TECHNIQUES DE L'INTELLIGENCE ARTIFICIELLE;Pr. Y. BOUTYOUR;Amphi 6;NEANT;Commun
+S12;Lundi;18h00 à 19h30;M113 Algorithmique avancée et structures de données;Pr. M. FAKHOURI AMR;LC3;NEANT;SDSI seul
+S12;Lundi;19h50 à 21h20;M113 Algorithmique avancée et structures de données;Pr. M. FAKHOURI AMR;LC3;NEANT;SDSI seul
+S12;Mardi;18h00 à 19h30;M113 Algorithmique avancée et structures de données;Pr. M. FAKHOURI AMR;A9;NEANT;SDSI seul
+S12;Mardi;19h50 à 21h20;M113 Algorithmique avancée et structures de données;Pr. M. FAKHOURI AMR;LC3;NEANT;SDSI seul
+S12;Mercredi;18h00 à 19h30;M116 : Academic & Professional English;Pr. R. Faizi;Amphi 5;NEANT;Commun
+S12;Mercredi;19h50 à 21h20;M116 : Academic & Professional English;Pr. R. Faizi;Amphi 5;NEANT;Commun
+S12;Jeudi;18h00 à 19h30;M111 Statistique inférentielle & analyse et visualisation;Pr. SL. AOURAGH;A9;NEANT;Commun
+S12;Jeudi;19h50 à 21h20;M111 Statistique inférentielle & analyse et visualisation;Pr. SL. AOURAGH;A9;NEANT;Commun
+S12;Vendredi;18h00 à 19h30;M112 Bases de traitement des données multimédias;Pr. S. EL FKIHI;LC3;NEANT;SDSI seul
+S12;Vendredi;19h50 à 21h20;M112 Bases de traitement des données multimédias;Pr. S. EL FKIHI;LC3;NEANT;SDSI seul
+S12;Samedi;08h30 à 10h00;M112 Bases de traitement des données multimédias;Pr. S. EL FKIHI;A5;NEANT;SDSI seul
+S12;Samedi;10h20 à 11h50;M112 Bases de traitement des données multimédias;Pr. S. EL FKIHI;A5;NEANT;SDSI seul
+S12;Samedi;14h00 à 15h30;M114 TECHNIQUES DE L'INTELLIGENCE ARTIFICIELLE;Pr. Y. BOUTYOUR;Amphi 6;NEANT;Commun
+S12;Samedi;15h50 à 17h20;M114 TECHNIQUES DE L'INTELLIGENCE ARTIFICIELLE;Pr. Y. BOUTYOUR;Amphi 6;NEANT;Commun
+S13;Lundi;18h00 à 19h30;M113 Algorithmique avancée et structures de données;Pr. M. FAKHOURI AMR;LC3;NEANT;SDSI seul
+S13;Mardi;18h00 à 19h30;M113 Algorithmique avancée et structures de données;Pr. M. FAKHOURI AMR;A9;NEANT;SDSI seul
+S13;Mardi;19h50 à 21h20;M113 Algorithmique avancée et structures de données;Pr. M. FAKHOURI AMR;LC3;NEANT;SDSI seul
+S13;Mercredi;18h00 à 19h30;M116 : Academic & Professional English;Pr. R. Faizi;Amphi 5;NEANT;Commun
+S13;Mercredi;19h50 à 21h20;M116 : Academic & Professional English;Pr. R. Faizi;Amphi 5;NEANT;Commun
+S13;Jeudi;18h00 à 19h30;M111 Statistique inférentielle & analyse et visualisation;Pr. SL. AOURAGH;A9;NEANT;Commun
+S13;Jeudi;19h50 à 21h20;M111 Statistique inférentielle & analyse et visualisation;Pr. SL. AOURAGH;A9;NEANT;Commun
+S13;Vendredi;18h00 à 19h30;M112 Bases de traitement des données multimédias;Pr. S. EL FKIHI;LC3;NEANT;SDSI seul
+S13;Vendredi;19h50 à 21h20;M112 Bases de traitement des données multimédias;Pr. S. EL FKIHI;LC3;NEANT;SDSI seul
+S13;Samedi;14h00 à 15h30;M114 TECHNIQUES DE L'INTELLIGENCE ARTIFICIELLE;Pr. Y. BOUTYOUR;Amphi 6;NEANT;Commun
+S13;Samedi;15h50 à 17h20;M114 TECHNIQUES DE L'INTELLIGENCE ARTIFICIELLE;Pr. Y. BOUTYOUR;Amphi 6;NEANT;Commun
+S14;Mercredi;18h00 à 19h30;M116 : Academic & Professional English;Pr. R. Faizi;Amphi 5;NEANT;Commun
+S14;Mercredi;19h50 à 21h20;M116 : Academic & Professional English;Pr. R. Faizi;Amphi 5;NEANT;Commun
+S14;Jeudi;18h00 à 19h30;M111 Statistique inférentielle & analyse et visualisation;Pr. SL. AOURAGH;A9;NEANT;Commun
+S14;Jeudi;19h50 à 21h20;M111 Statistique inférentielle & analyse et visualisation;Pr. SL. AOURAGH;A9;NEANT;Commun
+S14;Vendredi;18h00 à 19h30;M112 Bases de traitement des données multimédias;Pr. S. EL FKIHI;LC3;NEANT;SDSI seul
+S14;Vendredi;19h50 à 21h20;M112 Bases de traitement des données multimédias;Pr. S. EL FKIHI;LC3;NEANT;SDSI seul
+S14;Samedi;14h00 à 15h30;M112 Bases de traitement des données multimédias;Pr. S. EL FKIHI;A5;NEANT;SDSI seul
+S14;Samedi;15h50 à 17h20;M112 Bases de traitement des données multimédias;Pr. S. EL FKIHI;A5;NEANT;SDSI seul

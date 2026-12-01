@@ -8,7 +8,7 @@
     "prebuild": "node scripts/prepare-sqlite.js",
     "dev": "next dev",
     "build": "next build && cp -rn public .next/standalone/ 2>/dev/null || true && cp -rn .next/static .next/standalone/.next/ 2>/dev/null || true",
-    "build:apk": "npm run prepare-sqlite && mv src/app/api src/app/_api_temp && NEXT_EXPORT=true next build; STATUS=$?; mv src/app/_api_temp src/app/api; [ $STATUS -eq 0 ] && npx cap sync android && (cd android && ./gradlew assembleDebug) && cp android/app/build/outputs/apk/debug/app-debug.apk ensias-sdsi-agenda.apk && cp android/app/build/outputs/apk/debug/app-debug.apk public/ensias-sdsi-agenda.apk",
+    "build:apk": "npm run prepare-sqlite && rm -rf .next && mv src/app/api src/app/_api_temp && NEXT_EXPORT=true next build --webpack; STATUS=$?; mv src/app/_api_temp src/app/api; [ $STATUS -eq 0 ] && npx cap sync android && (cd android && ./gradlew assembleDebug) && cp android/app/build/outputs/apk/debug/app-debug.apk ensias-sdsi-agenda.apk && cp android/app/build/outputs/apk/debug/app-debug.apk public/ensias-sdsi-agenda.apk",
     "start": "node .next/standalone/server.js",
     "lint": "eslint"
   },

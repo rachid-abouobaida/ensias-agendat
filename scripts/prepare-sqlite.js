@@ -1,6 +1,72 @@
 const fs = require('fs');
 const path = require('path');
+const crypto = require('crypto');
 const initSqlJs = require('sql.js');
+
+function splitCsvLine(line) {
+  const cells = [];
+  let value = '';
+  let quoted = false;
+  for (let index = 0; index < line.length; index += 1) {
+    const character = line[index];
+    if (character === '"') {
+      if (quoted && line[index + 1] === '"') {
+        value += '"';
+        index += 1;
+      } else quoted = !quoted;
+    } else if (character === ';' && !quoted) {
+      cells.push(value.trim());
+      value = '';
+    } else value += character;
+  }
+  if (quoted) throw new Error('Guillemet non fermé dans le CSV.');
+  cells.push(value.trim());
+  return cells;
+}
+
+function sessionsFromCsv(csvContent) {
+  const lines = csvContent.replace(/^\uFEFF/, '').split(/\r?\n/).filter((line) => line.trim());
+  const header = splitCsvLine(lines[0] || '').map((column) => column.toLocaleLowerCase('fr'));
+  const columns = ['semaine', 'jour', 'horaire', 'module', 'professeur', 'salle', 'mode'].map((name) => header.indexOf(name));
+  if (lines.length < 2 || columns.some((index) => index < 0)) throw new Error('CSV d’emploi du temps invalide.');
+  const dayOffsets = { Lundi: 0, Mardi: 1, Mercredi: 2, Jeudi: 3, Vendredi: 4, Samedi: 5 };
+  const counters = {};
+  return lines.slice(1).map((line, lineIndex) => {
+    const cells = splitCsvLine(line);
+    if (cells.length < header.length) throw new Error(`Ligne ${lineIndex + 2} : colonnes manquantes.`);
+    const [weekRaw, jour, horaire, moduleRaw, professeur, salle, modeRaw] = columns.map((index) => cells[index]);
+    const weekNum = Number.parseInt((weekRaw.match(/\d+/) || [])[0], 10);
+    if (!weekNum || dayOffsets[jour] === undefined || !/\d{1,2}h\d{2}\s*(?:à|-)\s*\d{1,2}h\d{2}/i.test(horaire)) {
+      throw new Error(`Ligne ${lineIndex + 2} : semaine, jour ou horaire invalide.`);
+    }
+    const time = horaire.match(/(\d{1,2})h(\d{2})\s*(?:à|-)\s*(\d{1,2})h(\d{2})/i);
+    const startTime = `${String(time[1]).padStart(2, '0')}:${time[2]}`;
+    const endTime = `${String(time[3]).padStart(2, '0')}:${time[4]}`;
+    const moduleCode = ((moduleRaw.match(/(M11\d)/i) || [])[1] || 'M111').toUpperCase();
+    const moduleTitle = moduleRaw.replace(/^M11\d\s*/i, '').replace(/\(.*?\)/, '').trim() || moduleRaw;
+    const baseId = `S${weekNum}-${jour.toLowerCase()}-${startTime.replace(':', '')}-${moduleCode.toLowerCase()}`;
+    counters[baseId] = (counters[baseId] || 0) + 1;
+    return {
+      id: `${baseId}-${counters[baseId]}`,
+      semaine: `S${weekNum}`,
+      weekNum,
+      jour,
+      dayIndex: dayOffsets[jour],
+      horaire,
+      startTime,
+      endTime,
+      moduleCode,
+      moduleTitle,
+      moduleRaw,
+      professeur,
+      salle,
+      mode: modeRaw === 'P' || modeRaw === 'D' ? modeRaw : 'NEANT',
+      groupNote: (moduleRaw.match(/\((.*?)\)/) || [])[1]?.trim(),
+      isCancelled: false,
+      isCustom: false,
+    };
+  });
+}
 
 async function prepareSqlite() {
   console.log('🔄 Initialisation de la base SQLite et des assets PWA...');
@@ -11,6 +77,7 @@ async function prepareSqlite() {
   const dataDir = path.join(rootDir, 'data');
   const jsonPath = path.join(dataDir, 'agenda_db.json');
   const sqlitePath = path.join(dataDir, 'agenda_db.sqlite');
+  const csvPath = path.join(dataDir, 'emploi_du_temps_SDSI_S1_S14_v3.csv');
 
   if (!fs.existsSync(publicDir)) {
     fs.mkdirSync(publicDir, { recursive: true });
@@ -22,6 +89,7 @@ async function prepareSqlite() {
   // 1. Copy sql-wasm assets to public/
   const sqlWasmSrc = path.join(rootDir, 'node_modules', 'sql.js', 'dist', 'sql-wasm.wasm');
   const sqlWasmJsSrc = path.join(rootDir, 'node_modules', 'sql.js', 'dist', 'sql-wasm.js');
+  const sqlWasmInlineSrc = path.join(rootDir, 'node_modules', 'sql.js', 'dist', 'sql-wasm-inline.js');
 
   if (fs.existsSync(sqlWasmSrc)) {
     fs.copyFileSync(sqlWasmSrc, path.join(publicDir, 'sql-wasm.wasm'));
@@ -35,15 +103,23 @@ async function prepareSqlite() {
     fs.copyFileSync(sqlWasmJsSrc, path.join(publicDir, 'sql-wasm.js'));
     console.log('✅ Copié: public/sql-wasm.js');
   }
-
-  // 2. Read agenda_db.json
-  if (!fs.existsSync(jsonPath)) {
-    console.error('❌ Erreur: data/agenda_db.json non trouvé à', jsonPath);
-    return;
+  if (fs.existsSync(sqlWasmInlineSrc)) {
+    fs.copyFileSync(sqlWasmInlineSrc, path.join(publicDir, 'sql-wasm-inline.js'));
+    console.log('✅ Copié: public/sql-wasm-inline.js');
   }
 
-  const rawJson = fs.readFileSync(jsonPath, 'utf8');
-  const data = JSON.parse(rawJson);
+  // 2. Regenerate the bundled data from the current CSV source of truth.
+  if (!fs.existsSync(csvPath)) throw new Error(`CSV source introuvable : ${csvPath}`);
+  const csvContent = fs.readFileSync(csvPath, 'utf8');
+  const previousData = fs.existsSync(jsonPath) ? JSON.parse(fs.readFileSync(jsonPath, 'utf8')) : {};
+  const data = {
+    sessions: sessionsFromCsv(csvContent),
+    tasks: [],
+    settings: previousData.settings || { semesterStartDate: '2026-11-16', theme: 'dark' },
+    csvHash: crypto.createHash('sha256').update(csvContent, 'utf8').digest('hex'),
+  };
+  fs.writeFileSync(jsonPath, `${JSON.stringify(data, null, 2)}\n`, 'utf8');
+  console.log(`✅ agenda_db.json régénéré depuis le CSV (${data.sessions.length} séances)`);
 
   // Copy JSON to public/data/agenda_db.json for offline PWA fetch
   fs.copyFileSync(jsonPath, path.join(publicDataDir, 'agenda_db.json'));
